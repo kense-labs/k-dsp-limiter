@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 砖墙峰值限制器(Brickwall Limiter)，保证任何输出幅值严格不超过正上限 ceiling 并记录削峰标志。",
+  "domain": "有符号输入样本(-1000..1000)与峰值上限(0/500)共 24 组限制器验证。",
+  "mutant": [
+    "    if abs(sample) > ceiling {",
+    "    if sample > ceiling {"
+  ]
+}
