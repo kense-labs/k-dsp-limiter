@@ -1,6 +1,6 @@
 package {
     name = "dsp_limiter"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1570 K 峰值限制器 (图形与媒体 / 信号处理)"
