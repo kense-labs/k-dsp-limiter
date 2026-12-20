@@ -1,4 +1,4 @@
-namespace core;
+namespace dsp_limiter_core;
 
 import std;
 

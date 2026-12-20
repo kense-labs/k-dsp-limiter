@@ -1,7 +1,7 @@
 namespace dsp_limiter;
 
 import std;
-import .internal.core;
+import .internal.dsp_limiter_core;
 
 struct LimiterResult {
     ok:         bool = false,
@@ -21,7 +21,7 @@ fn limit_peak(sample: i64, ceiling: i64) -> LimiterResult {
         return LimiterResult { ok: false, rc: 1, .. };
     }
     if abs(sample) > ceiling {
-        return LimiterResult { ok: true, rc: 0, out_sample: core::clamp_peak(sample, ceiling), engaged: true };
+        return LimiterResult { ok: true, rc: 0, out_sample: dsp_limiter_core::clamp_peak(sample, ceiling), engaged: true };
     }
     return LimiterResult { ok: true, rc: 0, out_sample: sample, engaged: false };
 }
