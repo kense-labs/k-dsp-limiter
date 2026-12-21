@@ -10,13 +10,13 @@ struct LimiterResult {
     engaged:    bool = false,
 }
 
-fn limiter_diagnostic(rc: i64) -> const u8[:] {
+inline fn limiter_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ceiling_threshold"; }
     return "unknown_error";
 }
 
-fn limit_peak(sample: i64, ceiling: i64) -> LimiterResult {
+inline fn limit_peak(sample: i64, ceiling: i64) -> LimiterResult {
     if ceiling <= 0 || ceiling > 32767 {
         return LimiterResult { ok: false, rc: 1, .. };
     }
